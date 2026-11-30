@@ -6,6 +6,8 @@ notifications-Try-to-use-the-portal-ID-for-an-application.patch
 camera-location-Add-snap-support-to-find-app-ID-from-port.patch
 debian/Debian-s-adduser-doesn-t-allow-uppercase-letters-by-defau.patch
 debian/Ignore-result-of-test-network-panel.patch
+debian/meson:relax-malcontent-version.patch
+debian/Revert-wellbeing-Synchronize-settings-with-malcontent.patch
 #debian/keyboard-Set-debian-keyboard-config.patch
 ubuntu/keyboard-Add-launch-terminal-shortcut.patch
 ubuntu/sound-Allow-volume-to-be-set-above-100.patch
