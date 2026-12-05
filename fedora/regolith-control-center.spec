@@ -60,6 +60,7 @@ BuildRequires:  gobject-introspection-devel
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  libxml2
+BuildRequires:  python3-dbusmock
 BuildRequires:  xorg-x11-server-Xvfb
 
 Requires:       accountsservice
@@ -88,6 +89,7 @@ Recommends:     polkit
 Recommends:     ppd-service
 Recommends:     system-config-printer-libs
 Suggests:       gstreamer1-plugins-good
+Conflicts:      gnome-remote-desktop < 42
 
 %description
 This package contains configuration applets for the Regolith desktop,
@@ -115,7 +117,9 @@ accessed with the GNOME panel or the Nautilus file manager.
    | sort -u | sed -E 's|^(/etc/.*)$|%config(noreplace) \1|') > regolith-control-center.files
 
 %files -f regolith-control-center.files
+%dir /usr/share/regolith-control-center
+%dir /usr/share/regolith-control-center/keybindings
 
 %changelog
-* Fri Nov 20 2026 Joseph Moon <joemoonmeta@meta.com> - 1.50.5-2
+* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 1.50.5-2
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
