@@ -40,7 +40,7 @@ patch: .fedora-patched
 	touch $@
 
 build: .fedora-patched
-	test -f $(BUILDDIR)/build.ninja || meson setup $(BUILDDIR) --prefix=$(PREFIX) --libdir=$(LIBDIR) --sysconfdir=$(SYSCONFDIR) $(MESON_FLAGS) -Dprivileged_group=wheel -Ddocumentation=false -Dmalcontent=true
+	test -f $(BUILDDIR)/build.ninja || meson setup $(BUILDDIR) --prefix=$(PREFIX) --libdir=$(LIBDIR) --sysconfdir=$(SYSCONFDIR) $(MESON_FLAGS) -Dprivileged_group=wheel -Ddocumentation=false -Dmalcontent=true -Ddistributor_logo=/usr/share/icons/regolith-logo.png -Ddark_mode_distributor_logo=/usr/share/icons/regolith-logo.png
 	meson compile -C $(BUILDDIR)
 
 .PHONY: check
