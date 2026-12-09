@@ -1,0 +1,59 @@
+Description: display: Hide the legacy apps scaling switch outside Mutter
+ Ubuntu's display-Add-setting-to-configure-X11-apps-scaling.patch shows
+ "Built-in Scaling for Legacy Apps" whenever a display is scaled. The
+ switch writes org.gnome.mutter.wayland xwayland-scaling-factor, which
+ only Mutter reads. In the Regolith sessions i3 or sway manage the
+ displays, so the switch does nothing there.
+ .
+ Hide the row when XDG_CURRENT_DESKTOP names a desktop whose compositor
+ is not Mutter: Regolith (i3), Regolith-Wayland (sway) or
+ GNOME-Flashback. Everywhere else the row behaves as before.
+Forwarded: not-needed
+Last-Update: 2026-12-03
+---
+diff --git a/panels/display/cc-display-panel.c b/panels/display/cc-display-panel.c
+index c102432..e4a6540 100644
+--- a/panels/display/cc-display-panel.c
++++ b/panels/display/cc-display-panel.c
+@@ -1106,6 +1106,27 @@ notify_scaling_update (CcDisplayPanel *self)
+   adw_toast_overlay_add_toast (self->toast_overlay, toast);
+ }
+ 
++/* The legacy apps scaling switch sets a Mutter key. Other compositors don't
++ * read it: i3 and sway in the Regolith sessions, or the window manager of
++ * GNOME Flashback. The Regolith X11 session also names GNOME-Flashback. */
++static gboolean
++session_compositor_is_mutter (void)
++{
++  const gchar *other_desktops[] = { "Regolith-Wayland", "Regolith", "GNOME-Flashback", NULL };
++  g_auto(GStrv) desktops = NULL;
++  guint i;
++
++  desktops = g_strsplit (g_getenv ("XDG_CURRENT_DESKTOP") ?: "", ":", -1);
++
++  for (i = 0; other_desktops[i] != NULL; i++)
++    {
++      if (g_strv_contains ((const gchar * const *) desktops, other_desktops[i]))
++        return FALSE;
++    }
++
++  return TRUE;
++}
++
+ static void
+ cc_display_panel_init (CcDisplayPanel *self)
+ {
+@@ -1190,6 +1211,13 @@ cc_display_panel_init (CcDisplayPanel *self)
+                            G_CONNECT_SWAPPED);
+   on_night_light_enabled_changed_cb (self);
+ 
++  if (!session_compositor_is_mutter ())
++    {
++      gtk_widget_set_visible (self->scale_legacy_apps_row_group, FALSE);
++      self->scale_legacy_apps_row_group = NULL;
++      return;
++    }
++
+   self->mutter_wayland_settings = g_settings_new (MUTTER_WAYLAND_SCHEMA);
+ 
+   g_autoptr(GSettingsSchema) mutter_wayland_schema = NULL;
