@@ -6223,7 +6223,9 @@ msgstr "Controle que quere compartir con outros"
 #. Translators: Search terms to find the Sharing panel. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: panels/sharing/gnome-sharing-panel.desktop.in:14
 msgid "share;sharing;host;name;media;audio;video;pictures;photos;movies;server;renderer;"
-msgstr "compartir;compartición;equipo;nome;multimedia;;son;vídeo;imaxes;fotos;filmes;servidor;renderizador;"
+msgstr ""
+"compartir;compartición;equipo;nome;multimedia;son;vídeo;imaxes;fotos;filmes;"
+"servidor;renderizador;"
 
 #: panels/sound/cc-alert-chooser-page.blp:5
 msgid "Alert Sound"
