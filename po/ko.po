@@ -4160,8 +4160,8 @@ msgstr "어떻게 인터넷에 연결할지 정합니다"
 #: panels/network/gnome-network-panel.desktop.in:14
 msgid "Network;IP;LAN;Proxy;WAN;Broadband;Modem;Bluetooth;vpn;DNS;"
 msgstr ""
-"Network;네트워크;IP;LAN;랜;Proxy;프록시;WAN;인터넷;Broadband;브로드밴"
-"드;Modem;모뎀;Bluetooth;블루투스;vpn;가상사설망;;DNS;네임서버;"
+"Network;네트워크;IP;LAN;랜;Proxy;프록시;WAN;인터넷;Broadband;브로드밴드;Modem;모뎀;Bluetooth;"
+"블루투스;vpn;가상사설망;DNS;네임서버;"
 
 #: panels/network/gnome-wifi-panel.desktop.in:3
 msgid "Control how you connect to Wi-Fi networks"
@@ -4753,9 +4753,9 @@ msgstr "온라인 계정에 연결하고 그 계정을 어디에 이용할지 �
 #: panels/online-accounts/gnome-online-accounts-panel.desktop.in:17
 msgid "Google;Facebook;Twitter;Yahoo;Web;Online;Chat;Calendar;Mail;Contact;ownCloud;Kerberos;IMAP;SMTP;Pocket;ReadItLater;"
 msgstr ""
-"Google;구글;Facebook;페이스북;Twitter;트위터;Yahoo;야후;Web;웹;Online;온라"
-"인;Chat;채팅;Calendar;달력;Mail;메일;Contact;연락처;ownCloud;Kerberos;커브로"
-"스;케르베로스;IMAP;SMTP;;Pocket;포켓;ReadItLater;"
+"Google;구글;Facebook;페이스북;Twitter;트위터;Yahoo;야후;Web;웹;Online;온라인;Chat;채팅;"
+"Calendar;달력;Mail;메일;Contact;연락처;ownCloud;Kerberos;커브로스;케르베로스;IMAP;SMTP;"
+"Pocket;포켓;ReadItLater;"
 
 #: panels/power/cc-battery-row.c:80
 msgid "Unknown time"
