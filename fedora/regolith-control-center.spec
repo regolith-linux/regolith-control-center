@@ -55,18 +55,24 @@ BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  make
 BuildRequires:  patch
+BuildRequires:  glibc-locale-source
 BuildRequires:  gnome-settings-daemon
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  libxml2
 BuildRequires:  python3-dbusmock
+BuildRequires:  tzdata
+BuildRequires:  setxkbmap
+BuildRequires:  xkbcomp
 BuildRequires:  xorg-x11-server-Xvfb
 
 Requires:       accountsservice
 Requires:       colord
 Requires:       desktop-file-utils
-Requires:       gnome-control-center-filesystem
+Requires:       gnome-control-center-filesystem < 51
+Requires:       gnome-control-center-filesystem >= 50~beta
 Requires:       gnome-online-accounts
 Requires:       gnome-settings-daemon
 Requires:       gsettings-desktop-schemas
@@ -90,6 +96,7 @@ Recommends:     ppd-service
 Recommends:     system-config-printer-libs
 Suggests:       gstreamer1-plugins-good
 Conflicts:      gnome-remote-desktop < 42
+Conflicts:      gnome-shell < 49
 
 %description
 This package contains configuration applets for the Regolith desktop,
@@ -109,6 +116,9 @@ accessed with the GNOME panel or the Nautilus file manager.
 %set_build_flags
 %make_build -f fedora/Makefile build MESON_FLAGS="--buildtype=plain"
 
+%check
+make -f fedora/Makefile check
+
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 # single-binary compiled package: own everything the build installed
@@ -121,5 +131,5 @@ accessed with the GNOME panel or the Nautilus file manager.
 %dir /usr/share/regolith-control-center/keybindings
 
 %changelog
-* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 1.50.5-2
+* Mon Dec 14 2026 Joseph Moon <joemoonmeta@meta.com> - 1.50.5-2
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
