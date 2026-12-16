@@ -3997,7 +3997,7 @@ msgstr "Upravljajte povezivanjem na bežične mreže"
 #: panels/network/gnome-wifi-panel.desktop.in:15
 msgid "Network;Wireless;Wi-Fi;Wifi;IP;LAN;Broadband;DNS;Hotspot;"
 msgstr ""
-";Network;Wireless;mreza;Wi-Fi;Wifi;IP;LAN;Broadband;DNS;Hotspot;mreža;"
+"Network;Wireless;mreza;Wi-Fi;Wifi;IP;LAN;Broadband;DNS;Hotspot;mreža;"
 "bežična;vaj-faj;ip;lan;širokopojasna;DNS;hotspot;mreža;bežična;vaj-faj;ip;"
 "lan;širokopojasna;"
 
