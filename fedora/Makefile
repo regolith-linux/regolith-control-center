@@ -36,6 +36,7 @@ patch: .fedora-patched
 	patch -p1 --forward --no-backup-if-mismatch < debian/patches/ubuntu/online-accounts-Hide-window-after-adding-an-online-accoun.patch
 	patch -p1 --forward --no-backup-if-mismatch < debian/patches/ubuntu/online-accounts-sort.patch
 	patch -p1 --forward --no-backup-if-mismatch < debian/patches/ubuntu/display-Add-setting-to-configure-X11-apps-scaling.patch
+	patch -p1 --forward --no-backup-if-mismatch < debian/patches/regolith/display-Hide-legacy-apps-scaling-outside-Mutter.patch
 	patch -p1 --forward --no-backup-if-mismatch < debian/patches/ubuntu/CVE-2023-5616.patch
 	patch -p1 --forward --no-backup-if-mismatch < debian/patches/ubuntu/remove-donate.patch
 	patch -p1 --forward --no-backup-if-mismatch < debian/patches/ubuntu/remote-desktop-Correctly-handle-nullable-error-from-secre.patch
@@ -44,12 +45,14 @@ patch: .fedora-patched
 	touch $@
 
 build: .fedora-patched
-	test -f $(BUILDDIR)/build.ninja || meson setup $(BUILDDIR) --prefix=$(PREFIX) --libdir=$(LIBDIR) --sysconfdir=$(SYSCONFDIR) $(MESON_FLAGS) -Dprivileged_group=wheel -Ddocumentation=false -Dmalcontent=true
+	test -f $(BUILDDIR)/build.ninja || meson setup $(BUILDDIR) --prefix=$(PREFIX) --libdir=$(LIBDIR) --sysconfdir=$(SYSCONFDIR) $(MESON_FLAGS) -Dprivileged_group=wheel -Ddocumentation=false -Dmalcontent=true -Ddistributor_logo=/usr/share/icons/regolith-logo.png -Ddark_mode_distributor_logo=/usr/share/icons/regolith-logo.png
 	meson compile -C $(BUILDDIR)
 
 .PHONY: check
 check:
-	@echo 'no upstream tests'
+	mkdir -p debian/test-locales
+	localedef -i en_US -f UTF-8 debian/test-locales/en_US.UTF-8
+	LOCPATH=$(CURDIR)/debian/test-locales meson test -C $(BUILDDIR) --print-errorlogs
 
 .PHONY: install-stage
 install-stage:
