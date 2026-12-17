@@ -5,15 +5,20 @@ service_conf = configuration_data()
 service_conf.set('bindir', control_center_bindir)
 service_conf.set('appid', application_id)
 
-service = 'org.gnome.Settings.service'
-
-configure_file(
-          input : service + '.in',
-         output : '@0@.service'.format(application_id),
-        install : true,
-    install_dir : join_paths(control_center_datadir, 'dbus-1', 'services'),
-  configuration : service_conf
-)
+# No D-Bus service file: GNOME's template starts @bindir@/gnome-control-center, which in
+# this package is GNOME's own Settings (org.gnome.Settings), not regolith-control-center.
+# Activating org.regolith.Settings would open GNOME Settings and time out. The desktop
+# entry isn't DBusActivatable and a running regolith-control-center owns the name itself,
+# so nothing needs the file (regolith/50 doesn't install it either).
+# service = 'org.gnome.Settings.service'
+#
+# configure_file(
+#           input : service + '.in',
+#          output : '@0@.service'.format(application_id),
+#         install : true,
+#     install_dir : join_paths(control_center_datadir, 'dbus-1', 'services'),
+#   configuration : service_conf
+# )
 
 desktop_conf = configuration_data()
 desktop_conf.set('icon', application_id)
