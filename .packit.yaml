@@ -19,14 +19,16 @@ jobs:
   - job: copr_build
     trigger: pull_request
     branch: regolith/51
-    targets: [fedora-all-x86_64, fedora-all-aarch64]
+    targets: [fedora-45-x86_64, fedora-45-aarch64, fedora-rawhide-x86_64, fedora-rawhide-aarch64]
     additional_repos: ["copr://@regolith/regolith-unstable"]
   - job: copr_build
     trigger: commit
     branch: regolith/51
+    targets: [fedora-45-x86_64, fedora-45-aarch64, fedora-rawhide-x86_64, fedora-rawhide-aarch64]
     owner: "@regolith"
     project: regolith-unstable
   - job: copr_build
     trigger: release
+    targets: [fedora-45-x86_64, fedora-45-aarch64, fedora-rawhide-x86_64, fedora-rawhide-aarch64]
     owner: "@regolith"
     project: regolith-testing
