@@ -1962,7 +1962,7 @@ msgstr "選擇如何使用連接的顯示器或投影機，及夜光模式的使
 #. Translators: Search terms to find the Displays panel. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: panels/display/gnome-display-panel.desktop.in:14
 msgid "Panel;Projector;xrandr;Screen;Resolution;Refresh;Monitor;Night;Light;Blue;redshift;color;sunset;sunrise;"
-msgstr "Panel;Projector;xrandr;Screen;Resolution;Refresh;Monitor;;Night;Light;Blue;redshift;color;sunset;sunrise;面板;投影機;螢幕;解析度;重新整理;螢幕;夜晚;夜光;藍光;日出;日落;"
+msgstr "Panel;Projector;xrandr;Screen;Resolution;Refresh;Monitor;Night;Light;Blue;redshift;color;sunset;sunrise;面板;投影機;螢幕;解析度;重新整理;螢幕;夜晚;夜光;藍光;日出;日落;"
 
 #: panels/keyboard/00-multimedia.xml.in:2
 msgid "Sound and Media"
