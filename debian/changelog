@@ -1,3 +1,20 @@
+regolith-control-center (1.51.1-1) stonking; urgency=medium
+
+  [ rego-port-bot ]
+  * Update to upstream gnome-control-center 51.1
+  * fix: remove .git-blame-ignore-revs so the source package builds
+  * ci: run the release and unstable workflows on regolith/51
+  * chore: point gbp.conf at upstream 51.1
+  * chore: refresh the snap location patch for 51.1
+  * fedora: build with Packit on regolith/51
+  * fedora: build regolith/51 only for Fedora 45 and rawhide
+
+  [ Carlos Fernandez ]
+  * fedora: add the generated Fedora packaging for the GNOME 51 line
+  * fedora: show the Regolith logo on the About page
+
+ -- Regolith Linux <regolith.linux@gmail.com>  Wed, 30 Dec 2026 08:39:11 -0800
+
 regolith-control-center (1.51.0-3) stonking; urgency=medium
 
   * UNRELEASED
